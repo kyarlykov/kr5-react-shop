@@ -1,40 +1,55 @@
 import { useEffect, useState } from 'react';
+import {
+  Alert,
+  Box,
+  Button,
+  Checkbox,
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  Stack,
+  Typography
+} from '@mui/material';
 import FormField from '../components/FormField';
 import { validateOrderForm } from '../utils/formValidation';
 
-const ORDER_DRAFT_STORAGE_KEY = 'kr5-react-shop-order-draft';
+const ORDER_DRAFT_STORAGE_KEY = 'woodspace-order-draft';
 
 const initialFormData = {
   name: '',
   email: '',
   phone: '',
-  comment: ''
+  topic: 'product',
+  comment: '',
+  agreement: false
 };
 
-function getInitialFormData() {
-  const savedDraft = localStorage.getItem(ORDER_DRAFT_STORAGE_KEY);
+function OrderPage({ cartItems = [], onOrderSuccess }) {
+  const [formData, setFormData] = useState(() => {
+    const savedDraft = localStorage.getItem(ORDER_DRAFT_STORAGE_KEY);
+    if (!savedDraft) {
+      return initialFormData;
+    }
 
-  if (!savedDraft) {
-    return initialFormData;
-  }
+    try {
+      const parsedDraft = JSON.parse(savedDraft);
+      return {
+        ...initialFormData,
+        ...parsedDraft
+      };
+    } catch {
+      localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY);
+      return initialFormData;
+    }
+  });
 
-  try {
-    const parsedDraft = JSON.parse(savedDraft);
-
-    return {
-      ...initialFormData,
-      ...parsedDraft
-    };
-  } catch {
-    localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY);
-    return initialFormData;
-  }
-}
-
-function OrderPage() {
-  const [formData, setFormData] = useState(getInitialFormData);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formMessage, setFormMessage] = useState('');
+  const [isSuccessAlert, setIsSuccessAlert] = useState(false);
 
   const errors = validateOrderForm(formData);
   const isFormValid = Object.keys(errors).length === 0;
@@ -44,13 +59,11 @@ function OrderPage() {
   }, [formData]);
 
   function handleFieldChange(event) {
-    const { name, value } = event.target;
-
+    const { name, value, type, checked } = event.target;
     setFormData((prevFormData) => ({
       ...prevFormData,
-      [name]: value
+      [name]: type === 'checkbox' ? checked : value
     }));
-
     setFormMessage('');
   }
 
@@ -59,35 +72,72 @@ function OrderPage() {
     setIsSubmitted(true);
 
     if (!isFormValid) {
-      setFormMessage('Проверьте поля формы.');
+      setIsSuccessAlert(false);
+      setFormMessage('Проверьте правильность заполнения полей формы.');
       return;
     }
 
-    console.table(formData);
-    setFormMessage('Заявка подготовлена. Данные выведены в консоль.');
+    const orderNumber = Math.floor(1000 + Math.random() * 9000);
+    console.table({ ...formData, itemsCount: cartItems.length });
+
+    setIsSuccessAlert(true);
+    setFormMessage(
+      `Заявка №${orderNumber} успешно оформлена! Менеджер WoodSpace свяжется с вами в ближайшее время.`
+    );
+
     localStorage.removeItem(ORDER_DRAFT_STORAGE_KEY);
+    localStorage.removeItem('woodspace_promo');
     setFormData(initialFormData);
     setIsSubmitted(false);
+
+    if (onOrderSuccess) {
+      onOrderSuccess();
+    }
   }
+
+  const cartTotalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const cartSubtotal = cartItems.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
   return (
     <main className="app-main">
-      <section className="order-page">
-        <div className="order-page__header">
-          <h2>Заявка на консультацию</h2>
-          <p>
-            Заполните форму. Данные сохраняются как черновик в браузере.
-          </p>
-        </div>
+      <Paper
+        component="section"
+        elevation={2}
+        sx={{ p: { xs: 3, md: 4 }, display: 'grid', gap: 3 }}
+      >
+        <Box>
+          <Typography variant="h4" component="h1" gutterBottom fontWeight={700}>
+            Оформление заявки
+          </Typography>
+          <Typography color="text.secondary">
+            Заполните форму для расчёта проекта или оформления заказа. Черновик автоматически сохраняется в браузере.
+          </Typography>
+        </Box>
 
-        <form className="order-form" onSubmit={handleSubmit} noValidate>
+        {cartTotalCount > 0 && (
+          <Alert severity="info">
+            В вашей корзине <strong>{cartTotalCount} шт.</strong> на сумму{' '}
+            <strong>{cartSubtotal.toLocaleString('ru-RU')} руб.</strong>{' '}
+            ({cartItems.map((item) => `${item.title} × ${item.quantity}`).join(', ')})
+          </Alert>
+        )}
+
+        <Box
+          component="form"
+          onSubmit={handleSubmit}
+          noValidate
+          sx={{ display: 'grid', gap: 1.5 }}
+        >
           <FormField
             label="Имя"
             name="name"
             value={formData.name}
             error={isSubmitted ? errors.name : ''}
             onChange={handleFieldChange}
-            placeholder="Введите имя"
+            placeholder="Введите ваше имя"
           />
 
           <FormField
@@ -107,26 +157,62 @@ function OrderPage() {
             value={formData.phone}
             error={isSubmitted ? errors.phone : ''}
             onChange={handleFieldChange}
-            placeholder="+7 999 000-00-00"
+            placeholder="+7 (900) 000-00-00"
           />
 
+          <FormControl
+            fullWidth
+            error={Boolean(isSubmitted && errors.topic)}
+            sx={{ mb: 1 }}
+          >
+            <InputLabel id="order-topic-label">Тема заявки</InputLabel>
+            <Select
+              labelId="order-topic-label"
+              id="order-topic"
+              name="topic"
+              value={formData.topic}
+              label="Тема заявки"
+              onChange={handleFieldChange}
+            >
+              <MenuItem value="product">Заказ товара</MenuItem>
+              <MenuItem value="consultation">Консультация дизайнера</MenuItem>
+              <MenuItem value="delivery">Доставка и сборка</MenuItem>
+            </Select>
+            <FormHelperText>{(isSubmitted && errors.topic) || ' '}</FormHelperText>
+          </FormControl>
+
           <FormField
-            label="Комментарий"
+            label="Комментарий и желаемые размеры"
             name="comment"
             value={formData.comment}
             error={isSubmitted ? errors.comment : ''}
             onChange={handleFieldChange}
-            placeholder="Кратко опишите задачу"
+            placeholder="Укажите размеры ниши, цвет корпуса или пожелания по доставке"
             as="textarea"
           />
 
-          <div className="order-form__actions">
-            <button className="order-form__submit" type="submit">
-              Отправить заявку
-            </button>
+          <FormControl error={Boolean(isSubmitted && errors.agreement)}>
+            <FormControlLabel
+              control={
+                <Checkbox
+                  name="agreement"
+                  checked={formData.agreement}
+                  onChange={handleFieldChange}
+                />
+              }
+              label="Я согласен на обработку персональных данных"
+            />
+            <FormHelperText>
+              {(isSubmitted && errors.agreement) || ' '}
+            </FormHelperText>
+          </FormControl>
 
-            <button
-              className="order-form__reset"
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+            <Button variant="contained" type="submit">
+              Отправить заявку
+            </Button>
+            <Button
+              variant="outlined"
               type="button"
               onClick={() => {
                 setFormData(initialFormData);
@@ -136,16 +222,16 @@ function OrderPage() {
               }}
             >
               Очистить черновик
-            </button>
-          </div>
+            </Button>
+          </Stack>
 
           {formMessage && (
-            <p className="form-message" aria-live="polite">
+            <Alert severity={isSuccessAlert ? 'success' : 'warning'} sx={{ mt: 1 }}>
               {formMessage}
-            </p>
+            </Alert>
           )}
-        </form>
-      </section>
+        </Box>
+      </Paper>
     </main>
   );
 }

@@ -1,0 +1,173 @@
+[
+  {
+    "id": 1,
+    "title": "Шкаф-купе «Верона»",
+    "category": "new",
+    "price": 24900,
+    "discountPercent": 0,
+    "rating": 4.8,
+    "isAvailable": true,
+    "badge": "Новинка",
+    "image": "/images/wardrobe-verona.jpg",
+    "description": "Двухдверный шкаф-купе с зеркальной вставкой и двумя выдвижными ящиками.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "ЛДСП 16 мм" },
+      { "label": "Материал фасада", "value": "Зеркало + ЛДСП" },
+      { "label": "Габариты (В×Ш×Г)", "value": "240 × 160 × 60 см" },
+      { "label": "Количество дверей", "value": "2" },
+      { "label": "Гарантия", "value": "24 месяца" }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Шкаф распашной «Классик»",
+    "category": "popular",
+    "price": 18500,
+    "discountPercent": 10,
+    "rating": 4.6,
+    "isAvailable": true,
+    "badge": "",
+    "image": "/images/wardrobe-classic.jpg",
+    "description": "Трёхдверный распашной шкаф с антресолью и штангой для одежды.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "ЛДСП 16 мм" },
+      { "label": "Материал фасада", "value": "ЛДСП" },
+      { "label": "Габариты (В×Ш×Г)", "value": "220 × 140 × 55 см" },
+      { "label": "Количество дверей", "value": "3" },
+      { "label": "Гарантия", "value": "12 месяцев" }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Шкаф-купе «Модерн»",
+    "category": "popular",
+    "price": 32000,
+    "discountPercent": 0,
+    "rating": 4.9,
+    "isAvailable": true,
+    "badge": "Хит продаж",
+    "image": "/images/wardrobe-modern.jpg",
+    "description": "Трёхдверный шкаф-купе с LED-подсветкой и зеркальной фасадной панелью.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "МДФ 18 мм" },
+      { "label": "Материал фасада", "value": "Зеркало + МДФ" },
+      { "label": "Габариты (В×Ш×Г)", "value": "250 × 180 × 65 см" },
+      { "label": "Количество дверей", "value": "3" },
+      { "label": "Гарантия", "value": "36 месяцев" }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Шкаф-пенал «Компакт»",
+    "category": "new",
+    "price": 15900,
+    "discountPercent": 0,
+    "rating": 4.5,
+    "isAvailable": true,
+    "badge": "Новинка",
+    "image": "/images/wardrobe-compact.jpg",
+    "description": "Узкий шкаф-пенал для прихожей или небольшой комнаты.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "ЛДСП 16 мм" },
+      { "label": "Материал фасада", "value": "ЛДСП" },
+      { "label": "Габариты (В×Ш×Г)", "value": "210 × 60 × 40 см" },
+      { "label": "Количество дверей", "value": "1" },
+      { "label": "Гарантия", "value": "12 месяцев" }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Гардеробная система «Люкс»",
+    "category": "popular",
+    "price": 45000,
+    "discountPercent": 15,
+    "rating": 5.0,
+    "isAvailable": true,
+    "badge": "Скидка 15%",
+    "image": "/images/wardrobe-lux.jpg",
+    "description": "Модульная гардеробная система с открытыми секциями, штангой и LED-подсветкой.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "МДФ 18 мм" },
+      { "label": "Материал фасада", "value": "Открытые секции" },
+      { "label": "Габариты (В×Ш×Г)", "value": "250 × 250 × 65 см" },
+      { "label": "Количество секций", "value": "5" },
+      { "label": "Гарантия", "value": "36 месяцев" }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Шкаф угловой «Нордик»",
+    "category": "new",
+    "price": 27400,
+    "discountPercent": 0,
+    "rating": 4.7,
+    "isAvailable": true,
+    "badge": "Новинка",
+    "image": "/images/nordic.jpg",
+    "description": "Вместительный угловой шкаф в скандинавском стиле со светлым древесным декором.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "ЛДСП Egger 18 мм" },
+      { "label": "Материал фасада", "value": "МДФ матовый" },
+      { "label": "Габариты (В×Ш×Г)", "value": "235 × 110 × 110 см" },
+      { "label": "Количество дверей", "value": "2" },
+      { "label": "Гарантия", "value": "24 месяца" }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Шкаф-купе «Лофт Индустриал»",
+    "category": "popular",
+    "price": 36500,
+    "discountPercent": 10,
+    "rating": 4.8,
+    "isAvailable": true,
+    "badge": "",
+    "image": "/images/industrial.jpg",
+    "description": "Двухдверный шкаф-купе с чёрным матовым профилем и вставками под дуб.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "ЛДСП 18 мм" },
+      { "label": "Профиль", "value": "Алюминий матовый" },
+      { "label": "Габариты (В×Ш×Г)", "value": "245 × 170 × 60 см" },
+      { "label": "Количество дверей", "value": "2" },
+      { "label": "Гарантия", "value": "24 месяца" }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Шкаф для прихожей «Практик»",
+    "category": "wardrobes",
+    "price": 19200,
+    "discountPercent": 0,
+    "rating": 4.4,
+    "isAvailable": false,
+    "badge": "",
+    "image": "/images/praktik.jpg",
+    "description": "Функциональный шкаф с обувницей, вешалкой и зеркалом в полный рост.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "ЛДСП 16 мм" },
+      { "label": "Материал фасада", "value": "Зеркало + ЛДСП" },
+      { "label": "Габариты (В×Ш×Г)", "value": "215 × 120 × 45 см" },
+      { "label": "Количество дверей", "value": "2" },
+      { "label": "Гарантия", "value": "12 месяцев" }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Гардеробная «Ателье Мини»",
+    "category": "new",
+    "price": 39800,
+    "discountPercent": 15,
+    "rating": 4.9,
+    "isAvailable": true,
+    "badge": "Новинка",
+    "image": "/images/atelie.jpg",
+    "description": "Компактная модульная гардеробная с выдвижными корзинами и брючницей.",
+    "specs": [
+      { "label": "Материал корпуса", "value": "МДФ 18 мм" },
+      { "label": "Фурнитура", "value": "С доводчиками" },
+      { "label": "Габариты (В×Ш×Г)", "value": "240 × 200 × 60 см" },
+      { "label": "Количество секций", "value": "4" },
+      { "label": "Гарантия", "value": "36 месяцев" }
+    ]
+  }
+]
